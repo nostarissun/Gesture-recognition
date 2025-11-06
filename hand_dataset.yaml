@@ -1,0 +1,11 @@
+# hand_dataset.yaml
+path: C:\Users\联想\Desktop\opencv  # 替换为你的 'labels' 和 'images' 文件夹所在的根目录
+train: images/train  # 训练集图像路径（相对于path）
+val: images/train    # 验证集图像路径。这里先用训练集代替，最佳实践是单独分出一部分数据作为验证集
+
+# 关键点配置：21个手部关键点，每个点有(x, y, visibility)3个属性
+kpt_shape: [21, 3]
+
+# 类别名称列表。因为你只有‘手’这一类，所以只有一个。
+names:
+  0: hand
