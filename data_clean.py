@@ -1,9 +1,15 @@
 import json
 import os
+import shutil
 from pathlib import Path
 
+# FreiHAND 数据集根目录（相对本脚本），下载地址：https://github.com/lmb-freiburg/freihand
+DATA_ROOT = 'FreiHAND_pub_v2'
+JSON_PATH = os.path.join(DATA_ROOT, 'annotations', 'freihand_train.json')
+IMG_ROOT = os.path.join(DATA_ROOT, 'training', 'rgb')
+
 # 加载train.json文件
-with open('C://Users//联想//Desktop//opencv//FreiHAND_pub_v2//annotations//freihand_train.json', 'r') as f:
+with open(JSON_PATH, 'r') as f:
     data = json.load(f)
 
 
@@ -46,15 +52,17 @@ for ann in data['annotations']:
     # 构建YOLO格式的行
     line = f"0 {x_center_norm} {y_center_norm} {width_norm} {height_norm} " + " ".join(map(str, kpt_list)) + "\n"
     
-#txt格式保存
+    # txt格式保存
     txt_file_name = Path(file_name).stem + '.txt'
     txt_path = os.path.join('labels/train', txt_file_name)
     with open(txt_path, 'w') as f_txt:
         f_txt.write(line)
     
-
-    src_image_path = file_name  
+    # 复制图片到 images/train
+    src_image_path = os.path.join(IMG_ROOT, file_name)
     dst_image_path = os.path.join('images/train', os.path.basename(file_name))
+    if os.path.exists(src_image_path):
+        shutil.copy(src_image_path, dst_image_path)
 
 
 print("转换完成！")

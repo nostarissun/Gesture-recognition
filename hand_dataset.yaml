@@ -1,11 +1,12 @@
-# hand_dataset.yaml
-path: C:\Users\联想\Desktop\opencv  # 替换为你的 'labels' 和 'images' 文件夹所在的根目录
-train: images/train  # 训练集图像路径（相对于path）
-val: images/train    # 验证集图像路径。这里先用训练集代替，最佳实践是单独分出一部分数据作为验证集
+# 手部 21 关键点检测数据集配置
+# 运行 data_clean.py 后，labels/train 与 images/train 位于本文件同一目录下
+path: .  # 数据集根目录
+train: images/train  # 训练集图像路径（相对于 path）
+val: images/train  # 验证集图像路径。注意：这里用训练集代替，指标偏乐观，最佳实践是划分独立验证集
 
 # 关键点配置：21个手部关键点，每个点有(x, y, visibility)3个属性
 kpt_shape: [21, 3]
 
-# 类别名称列表。因为你只有‘手’这一类，所以只有一个。
+# 类别名称列表。因为只有'手'这一类，所以只有一个。
 names:
   0: hand

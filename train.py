@@ -5,7 +5,7 @@ def main():
     model = YOLO('yolov8n-pose.pt')
     # 参数
     results = model.train(
-        data=r"C:\Users\联想\Desktop\opencv\hand_dataset.yaml",
+        data="hand_dataset.yaml",
         epochs=100,
         batch=16,
         imgsz=224,           

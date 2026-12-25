@@ -1,7 +1,7 @@
 task: pose
 mode: train
 model: yolov8n-pose.pt
-data: C:\Users\联想\Desktop\opencv\hand_dataset.yaml
+data: hand_dataset.yaml
 epochs: 100
 time: null
 patience: 10
@@ -103,4 +103,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: botsort.yaml
-save_dir: C:\Users\联想\Desktop\opencv\hand_pose_training\exp12
+save_dir: hand_pose_training\exp12

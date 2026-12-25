@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 未使用的预训练权重与重复权重（ultralytics 会自动下载）
+yolov8n.pt
+yolo11n.pt
+hand_pose_training/*/weights/last.pt
+
+# 数据集与转换产物
+FreiHAND_pub_v2/
+images/
+labels/
+runs/
